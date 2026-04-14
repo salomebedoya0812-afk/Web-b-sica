@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+    Esta línea le dice al navegador que este documento usa HTML5.
+    Es importante porque activa el modo estándar del navegador.
+-->
+
+<html lang="es">
+<!--
+    Aquí comienza el documento HTML.
+    lang="es" indica que el idioma principal de la página es español.
+    Esto ayuda a accesibilidad, lectores de pantalla y buscadores.
+-->
+
+<head>
+    <!--
+        La etiqueta <head> guarda configuraciones generales de la página.
+        Aquí no va el contenido visible principal, sino datos de configuración.
+    -->
+
+    <meta charset="UTF-8">
+    <!--
+        Permite mostrar correctamente letras como ñ, tildes y símbolos especiales.
+        Sin esta línea, algunos caracteres podrían verse mal.
+    -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        Esta línea es clave para el diseño responsive.
+        Hace que la página se adapte al ancho real del dispositivo.
+        Gracias a esto, la web puede verse mejor en celular, tableta y computador.
+    -->
+
+    <title>Laboratorio de Integración Web</title>
+    <!--
+        Este texto aparece en la pestaña del navegador.
+        Sirve para identificar la página cuando está abierta.
+    -->
+
+    <link rel="stylesheet" href="styles.css">
+    <!--
+        Aquí conectamos el archivo HTML con el archivo CSS.
+        rel="stylesheet" indica que estamos enlazando una hoja de estilos.
+        href="styles.css" le dice al navegador dónde está ese archivo.
+    -->
+</head>
+
+<body>
+    <!--
+        Dentro de <body> va todo lo visible para el usuario.
+        Todo lo que aparezca en pantalla debe estar aquí.
+    -->
+
+    <header class="encabezado">
+        <!--
+            <header> representa la parte superior de la página.
+            class="encabezado" permite aplicar estilos desde CSS.
+        -->
+
+        <h1>Laboratorio de integración web</h1>
+        <!--
+            <h1> es el título principal de la página.
+            Cada página debería tener un título principal claro.
+        -->
+
+        <p>
+            Integración de código, pruebas de visualización y funcionamiento
+        </p>
+        <!--
+            Este párrafo explica de manera breve el propósito de la página.
+        -->
+    </header>
+
+    <nav class="menu">
+        <!--
+            <nav> representa una zona de navegación.
+            Aquí colocamos enlaces para movernos entre secciones de la misma página.
+        -->
+
+        <a href="#inicio">Inicio</a>
+        <a href="#informacion">Información</a>
+        <a href="#formulario">Formulario</a>
+        <!--
+            Cada enlace apunta a una sección usando su id.
+            Ejemplo: href="#inicio" lleva a la sección que tiene id="inicio".
+        -->
+    </nav>
+
+    <main class="contenedor">
+        <!--
+            <main> contiene el contenido principal del documento.
+            class="contenedor" se usa para darle orden y diseño desde CSS.
+        -->
+
+        <section id="inicio" class="tarjeta">
+            <!--
+                <section> divide el contenido en bloques temáticos.
+                id="inicio" permite que el menú lleve a esta parte.
+                class="tarjeta" se usa para aplicar un diseño tipo tarjeta.
+            -->
+
+            <h2>Bienvenidos</h2>
+            <p>
+                Esta página fue creada para aprender a integrar HTML, CSS y JavaScript
+                en un proyecto web sencillo, funcional y adaptable.
+            </p>
+
+            <button id="btnMensaje">Haz clic aquí</button>
+            <!--
+                Este botón tendrá comportamiento gracias a JavaScript.
+                id="btnMensaje" sirve para que JS lo identifique exactamente.
+            -->
+        </section>
+
+        <section id="informacion" class="tarjeta">
+            <h2>¿Qué vamos a comprobar?</h2>
+
+            <ul>
+                <!--
+                    <ul> crea una lista no ordenada.
+                    <li> representa cada elemento de la lista.
+                -->
+                <li>Que HTML, CSS y JavaScript estén bien integrados.</li>
+                <li>Que el botón responda correctamente.</li>
+                <li>Que el formulario valide datos.</li>
+                <li>Que el diseño se adapte a pantallas pequeñas.</li>
+                <li>Que funcione en distintos navegadores.</li>
+            </ul>
+        </section>
+
+        <section id="formulario" class="tarjeta">
+            <h2>Formulario de contacto</h2>
+
+            <form id="miFormulario">
+                <!--
+                    <form> se usa para capturar datos del usuario.
+                    id="miFormulario" permitirá controlarlo con JavaScript.
+                -->
+
+                <label for="nombre">Nombre:</label>
+                <!--
+                    <label> describe el campo de entrada.
+                    for="nombre" conecta este texto con el input cuyo id es "nombre".
+                -->
+                <input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+                <label for="correo">Correo:</label>
+                <input type="email" id="correo" placeholder="Escribe tu correo">
+
+                <button type="submit">Enviar</button>
+                <!--
+                    type="submit" indica que este botón intenta enviar el formulario.
+                    JavaScript interceptará ese envío para validar primero.
+                -->
+            </form>
+
+            <p id="mensajeFormulario"></p>
+            <!--
+                Este párrafo empezará vacío.
+                Luego JavaScript escribirá aquí mensajes de error o éxito.
+            -->
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <!--
+        Aquí conectamos el archivo JavaScript con HTML.
+
+        Se coloca al final del body para que primero cargue todo el contenido HTML
+        y después JavaScript pueda encontrar los elementos sin problema.
+    -->
+</body>
+</html>

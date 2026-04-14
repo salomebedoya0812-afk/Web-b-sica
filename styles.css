@@ -1,0 +1,247 @@
+/*
+    El selector universal * aplica reglas a TODOS los elementos de la página.
+    Se usa para empezar con una base limpia y controlada.
+*/
+* {
+    margin: 0;
+    /* Elimina márgenes automáticos que traen algunos elementos por defecto. */
+
+    padding: 0;
+    /* Elimina espacios internos automáticos. */
+
+    box-sizing: border-box;
+    /*
+        Hace que el ancho y el alto incluyan padding y borde.
+        Esto facilita mucho el control del diseño.
+    */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    /*
+        Define la tipografía principal de toda la página.
+        Arial es una fuente clara y fácil de leer.
+    */
+
+    background-color: #f4f7fb;
+    /* Color de fondo general de la página. */
+
+    color: #222;
+    /* Color principal del texto. */
+
+    line-height: 1.6;
+    /* Mejora la separación vertical entre líneas y facilita la lectura. */
+}
+
+.encabezado {
+    background-color: #1f4e79;
+    /* Color de fondo del encabezado. */
+
+    color: white;
+    /* Color del texto dentro del encabezado. */
+
+    text-align: center;
+    /* Centra horizontalmente el texto. */
+
+    padding: 30px 20px;
+    /*
+        padding crea espacio interno.
+        30px arriba y abajo, 20px a izquierda y derecha.
+    */
+}
+
+.menu {
+    display: flex;
+    /*
+        Activa Flexbox para organizar los enlaces de manera flexible.
+    */
+
+    justify-content: center;
+    /* Centra los enlaces horizontalmente. */
+
+    gap: 20px;
+    /* Deja espacio entre un enlace y otro. */
+
+    background-color: #163a5f;
+    /* Color de fondo del menú. */
+
+    padding: 15px;
+    /* Espacio interno del menú. */
+
+    flex-wrap: wrap;
+    /*
+        Permite que los enlaces bajen a otra línea si no caben.
+        Esto ayuda mucho en pantallas pequeñas.
+    */
+}
+
+.menu a {
+    color: white;
+    /* Color de los enlaces del menú. */
+
+    text-decoration: none;
+    /* Quita el subrayado normal de los enlaces. */
+
+    font-weight: bold;
+    /* Hace el texto del menú más visible. */
+}
+
+.contenedor {
+    width: 90%;
+    /*
+        Hace que el contenido use el 90% del ancho disponible.
+        Esto da margen a los lados.
+    */
+
+    max-width: 1000px;
+    /*
+        Evita que el contenido quede demasiado ancho en pantallas grandes.
+    */
+
+    margin: 30px auto;
+    /*
+        30px de margen arriba y abajo.
+        auto centra el contenedor horizontalmente.
+    */
+
+    display: grid;
+    /* Organiza las secciones como bloques dentro de una cuadrícula. */
+
+    gap: 20px;
+    /* Espacio entre tarjetas o secciones. */
+}
+
+.tarjeta {
+    background-color: white;
+    /* Fondo blanco para resaltar cada bloque de contenido. */
+
+    padding: 20px;
+    /* Espacio interno de cada tarjeta. */
+
+    border-radius: 12px;
+    /* Redondea esquinas para un diseño más moderno. */
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    /*
+        Añade sombra suave para dar profundidad visual.
+    */
+}
+
+.tarjeta h2 {
+    margin-bottom: 10px;
+    /* Separa el subtítulo del contenido que sigue. */
+}
+
+.tarjeta p,
+.tarjeta ul {
+    margin-top: 10px;
+    /* Da espacio superior a párrafos y listas. */
+}
+
+.tarjeta ul {
+    padding-left: 20px;
+    /*
+        Desplaza la lista hacia la derecha para que se vean bien los puntos.
+    */
+}
+
+button {
+    background-color: #1f4e79;
+    /* Color principal del botón. */
+
+    color: white;
+    /* Color del texto del botón. */
+
+    border: none;
+    /* Quita el borde predeterminado del navegador. */
+
+    padding: 12px 18px;
+    /* Espacio interno del botón. */
+
+    margin-top: 15px;
+    /* Separa el botón del contenido superior. */
+
+    border-radius: 8px;
+    /* Redondea el borde del botón. */
+
+    cursor: pointer;
+    /*
+        Hace que el mouse cambie a mano al pasar por encima.
+        Esto indica que el botón es interactivo.
+    */
+}
+
+button:hover {
+    background-color: #163a5f;
+    /*
+        Cambia el color del botón cuando el usuario pasa el mouse encima.
+        Mejora la experiencia visual.
+    */
+}
+
+form {
+    display: flex;
+    /* Organiza los campos del formulario con Flexbox. */
+
+    flex-direction: column;
+    /* Coloca los elementos uno debajo del otro. */
+
+    gap: 10px;
+    /* Deja espacio entre etiquetas, campos y botón. */
+
+    margin-top: 15px;
+    /* Separa el formulario del título o contenido anterior. */
+}
+
+input {
+    padding: 10px;
+    /* Espacio interno para que el texto no quede pegado al borde. */
+
+    border: 1px solid #ccc;
+    /* Borde suave alrededor del campo. */
+
+    border-radius: 8px;
+    /* Esquinas redondeadas para mejorar apariencia. */
+}
+
+#mensajeFormulario {
+    margin-top: 10px;
+    /* Espacio encima del mensaje. */
+
+    font-weight: bold;
+    /* Hace que el mensaje sea más visible. */
+}
+
+/*
+    Media query:
+    Estas reglas se activan solo cuando el ancho de pantalla es de 768px o menos.
+    Se usa para mejorar la visualización en tabletas y celulares.
+*/
+@media (max-width: 768px) {
+    .encabezado h1 {
+        font-size: 24px;
+        /*
+            Reduce el tamaño del título en pantallas pequeñas
+            para que no ocupe demasiado espacio.
+        */
+    }
+
+    .menu {
+        flex-direction: column;
+        /*
+            Hace que el menú pase de horizontal a vertical
+            cuando la pantalla es pequeña.
+        */
+
+        align-items: center;
+        /* Centra los enlaces del menú en columna. */
+    }
+
+    .contenedor {
+        width: 95%;
+        /*
+            Aprovecha mejor el ancho de pantalla en celular,
+            dejando menos margen lateral.
+        */
+    }
+}
